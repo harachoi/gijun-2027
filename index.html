@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기준 2027 — 한 주에 기준 하나</title>
+  <style>
+    @font-face {
+      font-family: "Pretendard";
+      src: url("fonts/Pretendard-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Pretendard";
+      src: url("fonts/Pretendard-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Pretendard";
+      src: url("fonts/Pretendard-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Pretendard";
+      src: url("fonts/Pretendard-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    :root {
+      --paper: #f7f4ee;
+      --ink: #211c18;
+      --muted: #8b8276;
+      --line: #e4d9c8;
+      --accent: #c24e2a;
+      --card: #fcf9f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .brand { font-weight: 600; letter-spacing: -0.03em; }
+    .brand span { color: var(--accent); font-weight: 500; margin-left: 8px; }
+    header a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: end; margin-top: 28px; }
+    .kicker { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; }
+    h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -0.045em; margin: 8px 0 12px; font-weight: 700; }
+    .lede { font-size: 18px; max-width: 36em; margin: 0; }
+    .sub { color: var(--muted); margin: 10px 0 0; }
+    .prices { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+    .price { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 14px; }
+    .price b { font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-block; text-decoration: none; border-radius: 999px; padding: 12px 16px; font-weight: 600; font-size: 14px; }
+    .btn.primary { background: var(--ink); color: white; }
+    .btn.ghost { border: 1px solid var(--line); background: var(--card); }
+    .cover { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; }
+    .cover img { width: 100%; display: block; border-radius: 10px; }
+    section { margin-top: 56px; }
+    h2 { font-size: 28px; letter-spacing: -0.04em; margin: 0 0 8px; }
+    .section-note { color: var(--muted); margin: 0 0 18px; }
+    .gallery { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px; }
+    .gallery figure, .card { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .gallery img { width: 100%; display: block; }
+    figcaption, .card p, .card h3 { padding: 0 14px; }
+    figcaption { color: var(--muted); font-size: 13px; padding-bottom: 12px; }
+    .stack { display: grid; gap: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .card { padding: 8px 4px 16px; }
+    .card h3 { margin: 12px 0 4px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    ol.steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    ol.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    ol.steps strong { display: block; margin-bottom: 6px; }
+    .copy { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+    .copy h3 { margin: 18px 0 6px; font-size: 15px; }
+    .copy h3:first-child { margin-top: 0; }
+    .copy p, .copy li { color: var(--ink); font-size: 14px; }
+    textarea { width: 100%; min-height: 88px; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 10px; font: inherit; color: inherit; resize: vertical; }
+    footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 800px) {
+      .hero, .gallery, .grid3, ol.steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">기준 <span>2027</span></div>
+      <a href="#files">파일 받기</a>
+    </header>
+
+    <div class="hero">
+      <div>
+        <div class="kicker">굿노트 · PDF · 엑셀 · 노션</div>
+        <h1>한 주에 기준 하나.</h1>
+        <p class="lede">월요일에 한 줄을 적고, 그 줄에 없는 일은 빼는 2027 플래너입니다. 직장과 생활을 같은 주에 둡니다.</p>
+        <p class="sub">81쪽. 공휴일과 대체공휴일은 2026년 6월 우주항공청 월력요항 기준. 한 주는 월요일에 시작합니다.</p>
+        <div class="actions" id="files">
+          <a class="btn primary" href="dist/gijun-2027-bundle.zip">번들 받기</a>
+          <a class="btn ghost" href="dist/gijun-2027-goodnotes.pdf">굿노트 PDF</a>
+          <a class="btn ghost" href="dist/gijun-2027.xlsx">엑셀</a>
+        </div>
+      </div>
+      <div class="cover">
+        <img src="previews/cover.png" alt="기준 2027 표지">
+      </div>
+    </div>
+
+    <section>
+      <h2>이렇게 생겼습니다</h2>
+      <p class="section-note">달력의 날짜를 누르면 그 주로 이동합니다. 오른쪽 탭은 달입니다.</p>
+      <div class="gallery">
+        <figure>
+          <img src="previews/month-seollal.png" alt="2027년 2월 달력. 설 연휴와 대체공휴일">
+          <figcaption>2월. 설 연휴 2/6–2/8, 대체공휴일 2/9.</figcaption>
+        </figure>
+        <div class="stack">
+          <figure>
+            <img src="previews/week.png" alt="설 연휴가 들어 있는 주간 페이지">
+            <figcaption>주간. 기준 한 줄, 요일, 할 일, 남긴 일.</figcaption>
+          </figure>
+          <figure>
+            <img src="previews/year.png" alt="2027년 한 해 달력">
+            <figcaption>한 해. 빨간 점은 공휴일입니다.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>같은 시스템을 세 파일로</h2>
+      <div class="grid3">
+        <article class="card">
+          <h3>굿노트 PDF</h3>
+          <p>주력 상품입니다. 아이패드에서 바로 필기하고, A4로도 인쇄됩니다. 53주, 12달, 분기 돌아보기, 메모 8장.</p>
+        </article>
+        <article class="card">
+          <h3>엑셀</h3>
+          <p>기준일만 오늘로 맞추면 그 주가 표시됩니다. 가계는 수입·지출을 더해 남은 돈을 보여 줍니다.</p>
+        </article>
+        <article class="card">
+          <h3>노션</h3>
+          <p>주간·월간·할 일·습관·가계 CSV입니다. 노션에서 각 파일을 데이터베이스로 가져오면 됩니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>쓰는 법</h2>
+      <ol class="steps">
+        <li><strong>월요일</strong>이번 주 기준을 한 줄만 적습니다. 그 줄이 이번 주의 필터입니다.</li>
+        <li><strong>매일</strong>그 요일 칸만 채웁니다. 못 한 일은 남긴 일로 넘깁니다.</li>
+        <li><strong>일요일</strong>한 줄로 주를 닫습니다. 분기가 끝나면 돌아보기 페이지로 갑니다.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>파일 구성</h2>
+      <p class="section-note">번들 안에 굿노트 PDF, 엑셀, 노션 CSV, 쓰는 법이 함께 있습니다.</p>
+    </section>
+
+    <footer>
+      글꼴 Pretendard는 SIL Open Font License입니다.
+    </footer>
+  </div>
+</body>
+</html>
